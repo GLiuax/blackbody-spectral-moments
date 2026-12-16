@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,graphicx,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\definecolor{ink}{HTML}{00566C}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{\running}}
+\fancyhead[R]{\small 17 December 2026}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\hdr}[2]{\noindent{\color{ink}\sffamily\small #1}\hfill{\small 17 December 2026}\par\medskip\noindent{\LARGE\bfseries #2\par}\medskip}
+\newcommand{\abst}[1]{\noindent\textbf{Abstract.} #1\par}
+\setlength{\parindent}{1em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\refname}{References}
+\raggedbottom
+\newcommand{\running}{Scale-free moments of blackbody photons}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Scale-free moments of blackbody photons and temperature mixtures}
+\author{}
+\begin{document}
+\thispagestyle{plain}
+\hdr{QUANTUM OPTICS \quad / \quad TECHNICAL NOTE}{Scale-free moments of blackbody photons\\and temperature mixtures}
+\abst{For a photon drawn by number from three-dimensional blackbody radiation, the mean energy sets the scale of the spectrum. We classify the polynomial relations among its normalized energy moments, conditional on the algebraic independence of $\pi$ and the odd zeta values. All relations follow from rational identities expressing the higher odd moments in terms of the third. For positive mixtures of temperatures, these identities yield a sequence of moments of a size-biased temperature law. In particular, the fifth-order excess is exactly a normalized variance. The identities, the variance formula and the finite-mixture reconstruction are unconditional.}
+
+\section{Sampling by photon number}
+Suppose a spectrometer records one energy $X$ for each photon, with an unknown common positive gain. Which relations between the energy moments survive a change of gain or temperature? What happens to these relations if the detector combines radiation from regions at different temperatures? The distinction between counting photons and weighting by radiant energy matters for both questions~\cite{av,mix}.
+
+At a single temperature write $X=\theta Y$, where $\theta>0$ includes the energy scale $k_{\rm B}T$ and the gain. In ideal units $Y=\hbar\omega/(k_{\rm B}T)$. The mode density times the Planck occupation number gives
+\begin{equation}\label{eq:planck}
+ p_Y(y)=\frac{y^2}{2\zeta(3)(\ee^y-1)},\qquad
+ M_j=\E Y^j=\frac{(j+2)!\,\zeta(j+3)}{2\zeta(3)},\qquad y>0.
+\end{equation}
+The moment formula follows by expanding $(\ee^y-1)^{-1}$ as a sum of exponentials and integrating each nonnegative term~\cite{nist}. In particular $M_1=\pi^4/[30\zeta(3)]$ and $M_2=12\zeta(5)/\zeta(3)$. Define
+\[
+ m_j=\E X^j,\qquad s_j=\frac{m_j}{m_1^j}.
+\]
+Thus $s_0=s_1=1$ and $s_j=M_j/M_1^j$ for a single temperature. For integers $r\ge0$ put
+\[
+ c_r=\frac{(2r+3)!}{6}\,\frac{\zeta(2r+4)}{\pi^{2r}\zeta(4)},
+ \qquad C_r=\frac{c_r}{c_1^r}.
+\]
+Euler's evaluation of even zeta values makes $c_r$ and $C_r$ rational. Direct division in \eqref{eq:planck} gives $M_{2r+1}=c_r\pi^{2r}M_1$, with $c_0=1$ and $c_1=40/21$. Consequently
+\begin{equation}\label{eq:odd}
+ s_{2r+1}=C_rs_3^r,\qquad
+ s_5=\frac{441}{200}s_3^2,\qquad s_7=\frac{9261}{1100}s_3^3 .
+\end{equation}
+For instance, $m_5m_1/m_3^2=441/200$ at every positive temperature. These relations use only the even zeta evaluations. Their completeness concerns the odd zeta values.
+
+\newpage
+\section{Completeness of the moment relations}
+Let $\Qbar$ denote the field of algebraic numbers. We use the following arithmetic input from the preprint of OpenAI~\cite{odd} as a hypothesis throughout this section.
+\begin{equation}\label{eq:input}
+ \pi,\ \zeta(3),\ \zeta(5),\ \zeta(7),\ \ldots
+ \quad\text{are algebraically independent over }\Qbar .
+\end{equation}
+As usual for an infinite family this means algebraic independence of every finite subfamily. No part of the argument below supplies a proof of \eqref{eq:input}.
+
+\begin{theorem}\label{th:ideal}
+Assume \eqref{eq:input}. For each $N\ge3$ the kernel of evaluation
+\[
+ \Qbar[Z_2,\ldots,Z_N]\longrightarrow\mathbb C,\qquad Z_j\longmapsto s_j
+\]
+at the single-temperature moments is the ideal
+\begin{equation}\label{eq:ideal}
+ \left( Z_{2r+1}-C_r Z_3^r\ \big|\ 2\le r,\ 2r+1\le N \right).
+\end{equation}
+The same generators suffice over $\Qbar(\pi)$. In particular the transcendence degree of $\Qbar(s_2,\ldots,s_N)$ over $\Qbar$ is $\lfloor N/2\rfloor+1$.
+\end{theorem}
+\begin{proof}
+Put $b=\lfloor N/2\rfloor$. First, the tuple $(\pi,M_1,M_2,M_4,\ldots,M_{2b})$ and the tuple $(\pi,\zeta(3),\zeta(5),\ldots,\zeta(2b+3))$ generate the same field over $\Qbar$. The inverses are
+\[
+ \zeta(3)=\frac{\pi^4}{30M_1},\qquad
+ \zeta(2j+3)=\frac{2\zeta(3)}{(2j+2)!}\,M_{2j},\qquad 1\le j\le b .
+\]
+Next consider the smaller field generated by $\pi,s_3,s_2,s_4,\ldots,s_{2b}$. Adjoining $M_1$ recovers the first field since
+\[
+ M_1^2=\frac{c_1\pi^2}{s_3},\qquad M_{2j}=s_{2j}M_1^{2j}.
+\]
+This extension is algebraic. The smaller field therefore has transcendence degree $b+2$, exactly the number of displayed generators. The normalized even moments and $s_3$ are consequently algebraically independent even over $\Qbar(\pi)$.
+
+For any polynomial, substituting $C_rZ_3^r$ for each $Z_{2r+1}$ of index at least five changes the polynomial by an element of \eqref{eq:ideal}. If the original polynomial vanishes under evaluation, the reduced polynomial in $Z_3$ and the even variables vanishes as well. Independence forces it to be identically zero. The reverse inclusion follows from \eqref{eq:odd}.
+\end{proof}
+For example, through order seven the four numbers $s_2,s_3,s_4,s_6$ are free of polynomial relations over $\Qbar$, subject to the arithmetic hypothesis. The fifth and seventh moments are fixed by \eqref{eq:odd}. This is a statement about exact numbers. It imposes no bound on how closely finite-precision measurements can fit a polynomial.
+
+\newpage
+\section{A temperature mixture and its fifth-order excess}
+Sample a positive scale $\Theta$ from the fractions of detected photons contributed by the different components, then draw $Y$ independently from \eqref{eq:planck} and put $X=\Theta Y$. For example, frequency-independent geometric weights on Planck spectra acquire an additional factor proportional to $T^3$ when converted to photon fractions. We assume that all moments used below are finite. Define
+\begin{equation}\label{eq:D}
+ D_r=\frac{s_{2r+1}}{C_r s_3^r}
+     =\frac{m_{2r+1}m_1^{r-1}}{C_r m_3^r},\qquad r\ge0 .
+\end{equation}
+In particular $D_0=D_1=1$. The following results do not use \eqref{eq:input}.
+
+\begin{proposition}\label{prop:variance}
+Let $\nu$ denote the size-biased law $\mathrm d\nu=\Theta\,\mathrm d\Prb/\E\Theta$ and put $Z=\Theta^2/\E_\nu\Theta^2$. Then $D_r=\E_\nu Z^r$. For every $r\ge2$, $D_r\ge1$, with equality precisely at a single positive scale. In particular,
+\begin{equation}\label{eq:diagnostic}
+ \boxed{\displaystyle
+ \frac{200}{441}\frac{m_5m_1}{m_3^2}-1
+ =\frac{\Var_\nu(\Theta^2)}{(\E_\nu\Theta^2)^2}.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Independence gives $m_j=M_j\E\Theta^j$. Substitution into \eqref{eq:D} and cancellation with \eqref{eq:odd} yield
+\[
+ D_r=\frac{\E\Theta^{2r+1}(\E\Theta)^{r-1}}{(\E\Theta^3)^r}
+    =\frac{\E_\nu\Theta^{2r}}{(\E_\nu\Theta^2)^r}.
+\]
+Apply strict Jensen to $Z^r$. Positivity of $\Theta$ makes the two measures equivalent. Taking $r=2$ gives \eqref{eq:diagnostic}.
+\end{proof}
+
+\paragraph{Finite mixtures.}
+If exactly $K$ distinct positive temperatures contribute, the odd moments through order $4K-1$ determine their ratios and photon fractions. Indeed the Hankel matrix $(D_{i+j})_{i,j=0}^{K-1}$ is positive definite by the Vandermonde factorization. Solve $\sum_{j=0}^{K-1}a_jD_{i+j}=-D_{i+K}$ for $0\le i<K$. The polynomial $z^K+\sum_{j=0}^{K-1}a_j z^j$ vanishes at all $K$ atoms of $Z$, by the same invertible Vandermonde system. Recover the biased weights $w_i$ from the first $K$ moments. The relative temperatures are $\sqrt{z_i}$ and the photon fractions are proportional to $w_i/\sqrt{z_i}$. This is the classical Prony construction~\cite{prony}. For equal photon fractions at scales $1$ and $2$, $D_2=11/9$ and the polynomial is $z^2-5z/3+4/9$.
+
+\paragraph{Scope.}
+A common gain cancels in \eqref{eq:diagnostic}. A varying gain can mimic temperature variation. A restricted spectral window, frequency-dependent response or a nonthermal source can change the ratios. Equality alone cannot certify a blackbody against arbitrary spectra. The reconstruction assumes exact moments and known $K$, and may be ill-conditioned for nearby temperatures.
+
+\begin{thebibliography}{9}\small
+\bibitem{av} A. Alonso-Serrano and M. Visser, \href{https://arxiv.org/abs/1511.01162}{On burning a lump of coal}, arXiv:1511.01162.
+\bibitem{mix} R. Khatri, R. A. Sunyaev and J. Chluba, \href{https://arxiv.org/abs/1205.2871}{Mixing of blackbodies}, A\&A \textbf{543}, A136 (2012).
+\bibitem{nist} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.5.E1}{Eq.~25.5.1} and \href{https://dlmf.nist.gov/25.6.E2}{Eq.~25.6.2}.
+\bibitem{odd} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values}, preprint (11 December 2026). See also \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{the accompanying formalization notes}.
+\bibitem{prony} S. Kunis, T. Peter, T. R\"omer and U. von der Ohe, \href{https://arxiv.org/abs/1506.00450}{A multivariate generalization of Prony's method}, arXiv:1506.00450.
+\end{thebibliography}
+\end{document}
